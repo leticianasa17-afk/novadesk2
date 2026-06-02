@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+<header class="navbar">
+
+    <div class="logo">
+        NovaDesk TI
+    </div>
+
+    <nav>
+
+        <a href="#">
+            Dashboard
+        </a>
+
+        <a href="#">
+            Chamados
+        </a>
+
+        <a href="#">
+            Servidores
+        </a>
+
+    </nav>
+
+    <button class="btn-nav"
+        onclick="logout()">
+
+        Sair
+
+    </button>
+
+</header>
+    <section class="services">
+
+        <span class="tag">
+            DASHBOARD
+        </span>
+
+       <h2 style="margin-top:20px;"
+id="welcomeText">
+
+    Bem-vinda
+
+</h2>
+
+        <div class="services-grid"
+            style="margin-top:60px;">
+
+            <div class="service-card">
+
+                <div class="icon">
+                    📡
+                </div>
+
+                <h3>
+                    Servidores
+                </h3>
+
+                <p>
+                    <p id="serverStatus">
+    Todos operando normalmente.
+</p>
+<button class="btn-primary dashboard-btn"
+onclick="openServers()">
+
+    Abrir Painel
+
+</button>
+                </p>
+
+            </div>
+
+            <div class="service-card"
+onclick="openTickets()">
+
+                <div class="icon">
+                    🎫
+                </div>
+
+                <h3>
+                    Chamados
+                </h3>
+
+               <p id="ticketCount">
+    Chamados abertos.
+</p>
+<button class="btn-primary dashboard-btn">
+
+    Ver Chamados
+
+</button>
+            </div>
+
+            <div class="service-card"
+onclick="openSecurity()">
+
+                <div class="icon">
+                    🔒
+                </div>
+
+                <h3>
+                    Segurança
+                </h3>
+
+                <p id="securityStatus">
+    Nenhuma ameaça detectada.
+</p>
+<button class="btn-primary dashboard-btn"
+onclick="openSecurity()">
+
+    Central de Segurança
+
+</button>
+            </div>
+
+        </div>
+
+    </section>
+<script>
+
+    function logout(){
+
+        alert("Logout realizado.");
+
+        window.location.href = "index.html";
+
+    }
+
+    function openServers(){
+
+    window.location.href = "servidores.html";
+
+}
+
+    function openTickets(){
+
+    window.location.href = "chamados.html";
+
+}
+
+    function openSecurity(){
+
+    window.location.href = "seguranca.html";
+
+}
+
+    let tickets = 12;
+
+    setInterval(() => {
+
+        tickets++;
+
+        document.getElementById("ticketCount")
+        .innerText =
+        tickets + " chamados abertos.";
+
+    }, 5000);
+
+    const statusList = [
+
+        "Todos operando normalmente.",
+        "Latência estabilizada.",
+        "Backup concluído.",
+        "Monitoramento ativo."
+
+    ];
+
+    let current = 0;
+
+    setInterval(() => {
+
+        current++;
+
+        if(current >= statusList.length){
+
+            current = 0;
+
+        }
+
+        document.getElementById("serverStatus")
+        .innerText =
+        statusList[current];
+
+    }, 4000);
+
+const securityList = [
+
+    "Nenhuma ameaça detectada.",
+    "Firewall ativo.",
+    "Proteção em tempo real ativa.",
+    "Sistema protegido.",
+    "Verificação concluída."
+
+];
+
+let securityCurrent = 0;
+
+setInterval(() => {
+
+    securityCurrent++;
+
+    if(securityCurrent >= securityList.length){
+
+        securityCurrent = 0;
+
+    }
+
+    document.getElementById("securityStatus")
+    .innerText =
+    securityList[securityCurrent];
+
+}, 3500);
+
+const loggedUser =
+    JSON.parse(
+        localStorage.getItem("loggedUser")
+    );
+
+if(loggedUser){
+
+    document.getElementById("welcomeText")
+    .innerText =
+    "Bem-vinda, " +
+    loggedUser.empresa;
+
+}
+</script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout</title>
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <section class="contact">
+
+        <span class="tag">
+            CHECKOUT
+        </span>
+
+        <h2 id="planTitle">
+            Carregando plano...
+        </h2>
+
+        <p>
+            Finalize sua assinatura empresarial.
+        </p>
+
+        <div class="hero-card"
+            style="max-width:600px; margin:auto;">
+
+            <div class="box">
+
+                <h3 id="planPrice">
+                    R$ 0/mês
+                </h3>
+
+                <p>
+                    Suporte empresarial completo.
+                </p>
+
+            </div>
+
+            <br>
+
+            <button class="btn-primary"
+                style="width:100%;"
+                onclick="fakePayment()">
+
+                Prosseguir para Pagamento
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        const params = new URLSearchParams(window.location.search);
+
+        const plan = params.get("plan");
+
+        const title = document.getElementById("planTitle");
+
+        const price = document.getElementById("planPrice");
+
+        if(plan === "basico"){
+
+            title.innerText = "Plano Básico";
+            price.innerText = "R$ 99/mês";
+
+        }
+
+        if(plan === "profissional"){
+
+            title.innerText = "Plano Profissional";
+            price.innerText = "R$ 199/mês";
+
+        }
+
+        if(plan === "premium"){
+
+            title.innerText = "Plano Premium";
+            price.innerText = "R$ 399/mês";
+
+        }
+
+        function fakePayment(){
+
+            alert("Integração de pagamento em desenvolvimento.");
+
+        }
+
+    </script>
+
+</body>
+
+</html>

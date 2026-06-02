@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - NovaDesk</title>
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <section class="contact">
+
+        
+        <span class="tag">
+            ÁREA DO CLIENTE
+        </span>
+
+        <h2>
+            Entrar na Plataforma
+        </h2>
+
+        <p>
+            Acesse o painel empresarial da NovaDesk TI.
+        </p>
+
+        <form class="contact-form">
+
+            <input
+                type="email"
+                placeholder="Seu email"
+                id="email">
+
+            <input
+                type="password"
+                placeholder="Sua senha"
+                id="senha">
+
+            <button
+                type="button"
+                class="btn-primary"
+                onclick="login()">
+
+                Entrar
+<button
+    type="button"
+    class="btn-secondary"
+    onclick="window.location.href='cadastro.html'">
+
+    Criar Conta
+
+</button>
+            </button>
+
+        </form>
+
+    </section>
+
+  <script>
+
+    function login(){
+
+        const email =
+            document.getElementById("email").value;
+
+        const senha =
+            document.getElementById("senha").value;
+
+        const users =
+            JSON.parse(
+                localStorage.getItem("novadesk_users")
+            ) || [];
+
+        const userFound =
+            users.find(user => {
+
+                return (
+                    user.email === email &&
+                    user.senha === senha
+                );
+
+            });
+
+        if(userFound){
+
+            localStorage.setItem(
+                "loggedUser",
+                JSON.stringify(userFound)
+            );
+
+            alert("Login realizado.");
+
+            window.location.href =
+                "dashboard.html";
+
+        }else{
+
+            alert("Email ou senha incorretos.");
+
+        }
+
+    }
+
+</script>
+
+</body>
+
+</html>

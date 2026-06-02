@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <section class="contact">
+
+        <span class="tag">
+            NOVO CLIENTE
+        </span>
+
+        <h2>
+            Criar Conta
+        </h2>
+
+        <p>
+            Cadastre sua empresa na plataforma.
+        </p>
+
+        <form class="contact-form">
+
+            <input
+                type="text"
+                placeholder="Nome da empresa"
+                id="empresa">
+
+            <input
+                type="email"
+                placeholder="Seu email"
+                id="email">
+
+            <input
+                type="password"
+                placeholder="Sua senha"
+                id="senha">
+
+            <button
+                type="button"
+                class="btn-primary"
+                onclick="register()">
+
+                Criar Conta
+
+            </button>
+
+            <button
+                type="button"
+                class="btn-secondary"
+                onclick="window.location.href='login.html'">
+
+                Já tenho conta
+
+            </button>
+
+        </form>
+
+    </section>
+
+   <script>
+
+    function register(){
+
+        const empresa =
+            document.getElementById("empresa").value;
+
+        const email =
+            document.getElementById("email").value;
+
+        const senha =
+            document.getElementById("senha").value;
+
+        if(
+            empresa === "" ||
+            email === "" ||
+            senha === ""
+        ){
+
+            alert("Preencha todos os campos.");
+
+            return;
+
+        }
+
+        let users =
+            JSON.parse(
+                localStorage.getItem("novadesk_users")
+            ) || [];
+
+        const emailExists =
+            users.some(user => user.email === email);
+
+        if(emailExists){
+
+            alert("Já existe uma conta com este email.");
+
+            return;
+
+        }
+
+        const newUser = {
+
+            empresa,
+            email,
+            senha
+
+        };
+
+        users.push(newUser);
+
+        localStorage.setItem(
+            "novadesk_users",
+            JSON.stringify(users)
+        );
+
+        alert("Conta criada com sucesso.");
+
+        window.location.href = "login.html";
+
+    }
+
+</script>
+
+</body>
+
+</html>
